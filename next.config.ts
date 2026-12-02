@@ -198,13 +198,6 @@ if (trackerScriptName) {
   }
 }
 
-if (isProd && cloudMode) {
-  rewrites.push({
-    source: '/script.js',
-    destination: 'https://cloud.umami.is/script.js',
-  });
-}
-
 /** @type {import('next').NextConfig} */
 export default withNextIntl({
   reactStrictMode: false,
@@ -244,10 +237,6 @@ export default withNextIntl({
       {
         source: '/api/websites/:websiteId/reports',
         destination: '/compat/api/websites/:websiteId/reports',
-      },
-      {
-        source: '/telemetry.js',
-        destination: '/api/scripts/telemetry',
       },
       {
         source: '/teams/:teamId/:path*',
